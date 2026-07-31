@@ -1,0 +1,380 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ═══════════════════════════════════════════════════════════════════════
+   AVENUE — Organic design system
+   Ramps generated in OKLCH on one shared lightness scale, so the same step
+   of any role matches the others in visual value. Kept as hex here because
+   these are the exact values in tokens.css and the canvas reference.
+
+   COLOR DISCIPLINE (hard constraints — see handoff "Design language"):
+   · terracotta-500 #c67139 is 3.03:1 on cream. Display type ≥24px, fills,
+     borders and shapes ONLY. Never for text ≤18px.
+   · terracotta-700 #8c491a is 5.72:1 on cream and 5.72:1 under cream text.
+     This is the ink step and the primary fill.
+   · Muted text is sand-700 #645c50 (5.53:1). Never lighter.
+   · Cream text needs sage-700 or deeper (sage-600 is 3.53:1 — fails).
+   · Verified / safe / approved = sage. The one thing to do next = terracotta.
+   ═════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Terracotta ramp ── */
+  --terracotta-100: #fff2eb;
+  --terracotta-200: #ffe1d0;
+  --terracotta-300: #ffc6a5;
+  --terracotta-400: #f6a06b;
+  --terracotta-500: #c67139; /* base — display type ≥24px, fills, shapes */
+  --terracotta-600: #b2622d;
+  --terracotta-700: #8c491a; /* ink step — all text ≤18px */
+  --terracotta-800: #643312;
+  --terracotta-900: #402310;
+
+  /* ── Sage ramp ── */
+  --sage-100: #f0fae1;
+  --sage-200: #e1eecc;
+  --sage-300: #ccdbb2;
+  --sage-400: #aebf92;
+  --sage-500: #8fa073;
+  --sage-600: #728157;
+  --sage-700: #56633f; /* lightest step that carries cream text (5.43:1) */
+  --sage-800: #3d472b;
+  --sage-900: #272e1b;
+
+  /* ── Sand neutrals ── */
+  --sand-100: #f9f4ed;
+  --sand-200: #eee7db;
+  --sand-300: #dcd3c4;
+  --sand-400: #c0b6a5;
+  --sand-500: #a19786;
+  --sand-600: #82796a; /* floor for non-text indicators on cream (3.02:1) */
+  --sand-700: #645c50; /* floor for muted text on cream (5.53:1) */
+  --sand-800: #474238;
+  --sand-900: #2e2b25;
+
+  --cream: #f5ead8;
+  --cream-deep: #ebddc5;
+  --ink: #201e1d;
+
+  /* ── shadcn surface mapped onto Organic ── */
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: var(--sand-100);
+  --card-foreground: var(--ink);
+  --popover: var(--sand-100);
+  --popover-foreground: var(--ink);
+
+  --primary: var(--terracotta-700);
+  --primary-foreground: var(--cream);
+  --secondary: var(--sand-200);
+  --secondary-foreground: var(--sand-900);
+  --muted: var(--sand-200);
+  --muted-foreground: var(--sand-700);
+  --accent: var(--sage-200);
+  --accent-foreground: var(--sage-900);
+  --destructive: #9a3412;
+  --destructive-foreground: var(--cream);
+
+  --border: var(--sand-300);        /* dividers — decorative, no contrast floor */
+  --input: var(--sand-600);         /* form-control boundary — 3.61:1, clears 1.4.11 */
+  --ring: var(--terracotta-500);
+
+  --chart-1: var(--terracotta-500);
+  --chart-2: var(--sage-600);
+  --chart-3: var(--terracotta-700);
+  --chart-4: var(--sage-400);
+  --chart-5: var(--sand-500);
+
+  --radius: 1.75rem;
+
+  --sidebar: var(--sand-100);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--terracotta-700);
+  --sidebar-primary-foreground: var(--cream);
+  --sidebar-accent: var(--sage-100);
+  --sidebar-accent-foreground: var(--sage-900);
+  --sidebar-border: var(--sand-300);
+  --sidebar-ring: var(--terracotta-500);
+
+  /* ── Elevation — ink-tinted, soft ── */
+  --shadow-organic-sm: 0 1px 2px color-mix(in srgb, #2e2b25 14%, transparent);
+  --shadow-organic-md: 0 3px 10px color-mix(in srgb, #2e2b25 16%, transparent);
+  --shadow-organic-lg: 0 12px 32px color-mix(in srgb, #2e2b25 22%, transparent);
+}
+
+/* ── Warm dark mode. Ground is sand-900, not a neutral black. ── */
+.dark {
+  --background: #1c1a16;
+  --foreground: var(--sand-100);
+  --card: var(--sand-900);
+  --card-foreground: var(--sand-100);
+  --popover: var(--sand-900);
+  --popover-foreground: var(--sand-100);
+
+  --primary: var(--terracotta-400);
+  --primary-foreground: #1c1a16;
+  --secondary: var(--sand-800);
+  --secondary-foreground: var(--sand-100);
+  --muted: var(--sand-800);
+  --muted-foreground: var(--sand-400);
+  --accent: var(--sage-800);
+  --accent-foreground: var(--sage-100);
+  --destructive: #e8845c;
+  --destructive-foreground: #1c1a16;
+
+  --border: #3a352d;                /* dividers */
+  --input: var(--sand-600);         /* 4.05:1 on the warm dark ground */
+  --ring: var(--terracotta-400);
+
+  --chart-1: var(--terracotta-400);
+  --chart-2: var(--sage-400);
+  --chart-3: var(--terracotta-300);
+  --chart-4: var(--sage-300);
+  --chart-5: var(--sand-400);
+
+  --sidebar: var(--sand-900);
+  --sidebar-foreground: var(--sand-100);
+  --sidebar-primary: var(--terracotta-400);
+  --sidebar-primary-foreground: #1c1a16;
+  --sidebar-accent: var(--sage-800);
+  --sidebar-accent-foreground: var(--sage-100);
+  --sidebar-border: #3a352d;
+  --sidebar-ring: var(--terracotta-400);
+
+  --shadow-organic-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-organic-md: 0 3px 10px rgb(0 0 0 / 0.55);
+  --shadow-organic-lg: 0 12px 32px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  /* Caprasimo is display-only, weight 400. Never bold it — the face has no
+     bold cut, so a synthetic one will render. Latin coverage only: headings
+     in አማርኛ and 简体中文 fall through to the system stack by design. */
+  --font-sans: var(--font-sans), 'Figtree', system-ui, sans-serif;
+  --font-serif: var(--font-serif), 'Caprasimo', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Ramps exposed as utilities: bg-terracotta-700, text-sand-700, etc. */
+  --color-terracotta-100: var(--terracotta-100);
+  --color-terracotta-200: var(--terracotta-200);
+  --color-terracotta-300: var(--terracotta-300);
+  --color-terracotta-400: var(--terracotta-400);
+  --color-terracotta-500: var(--terracotta-500);
+  --color-terracotta-600: var(--terracotta-600);
+  --color-terracotta-700: var(--terracotta-700);
+  --color-terracotta-800: var(--terracotta-800);
+  --color-terracotta-900: var(--terracotta-900);
+  --color-sage-100: var(--sage-100);
+  --color-sage-200: var(--sage-200);
+  --color-sage-300: var(--sage-300);
+  --color-sage-400: var(--sage-400);
+  --color-sage-500: var(--sage-500);
+  --color-sage-600: var(--sage-600);
+  --color-sage-700: var(--sage-700);
+  --color-sage-800: var(--sage-800);
+  --color-sage-900: var(--sage-900);
+  --color-sand-100: var(--sand-100);
+  --color-sand-200: var(--sand-200);
+  --color-sand-300: var(--sand-300);
+  --color-sand-400: var(--sand-400);
+  --color-sand-500: var(--sand-500);
+  --color-sand-600: var(--sand-600);
+  --color-sand-700: var(--sand-700);
+  --color-sand-800: var(--sand-800);
+  --color-sand-900: var(--sand-900);
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-ink: var(--ink);
+
+  /* Radii 8 / 16 / 28 / 999 — no sharp corners anywhere. */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 999px;
+
+  --shadow-organic-sm: var(--shadow-organic-sm);
+  --shadow-organic-md: var(--shadow-organic-md);
+  --shadow-organic-lg: var(--shadow-organic-lg);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  /* Hero decoration circles bleed past the top-right corner. */
+  html {
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 400; /* Caprasimo has one cut. Never bold it. */
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+  /* 2px terracotta, offset 2 — visible on cream and on every ramp fill. */
+  :focus-visible {
+    outline: 2px solid var(--terracotta-500);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--terracotta-500) 30%, transparent);
+  }
+  /* Every interactive element clears 44px. */
+  button, a[role='button'], [type='button'], [type='submit'] {
+    min-height: 44px;
+  }
+}
+
+/* ── Motion: one-shot or slow ambient. Nothing loops in the user's face. ── */
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+@keyframes card-pop {
+  0%   { opacity: 0; transform: scale(0.86); }
+  60%  { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.drift      { animation: drift 9s ease-in-out infinite alternate; }
+.drift-slow { animation: drift 11s ease-in-out infinite alternate; }
+.card-pop   { animation: card-pop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+/* Path draw: set --path-len on the element, animate once over 2.4s. */
+@keyframes path-draw { to { stroke-dashoffset: 0; } }
+.path-draw {
+  stroke-dasharray: 10 14;
+  stroke-dashoffset: var(--path-len, 620);
+  animation: path-draw 2.4s ease-out forwards;
+}
+
+.washed {
+  filter: saturate(0.6) contrast(0.85) brightness(1.1) opacity(0.94);
+}
+
+/* ── Reduced motion: freeze everything, don't just shorten it. ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .path-draw { stroke-dashoffset: 0; }
+  .drift, .drift-slow { animation: none; transform: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Chat surfaces — retinted from the old green to Organic.
+   Bubbles are pills at 28px with one squared corner marking the speaker.
+   ═════════════════════════════════════════════════════════════════════ */
+.chat-bubble-user {
+  background: var(--terracotta-700);
+  color: var(--cream);
+  padding: 0.875rem 1.125rem;
+  border-radius: 1.75rem 1.75rem 0.5rem 1.75rem;
+  box-shadow: var(--shadow-organic-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.chat-bubble-user:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-organic-lg);
+}
+
+.chat-bubble-assistant {
+  background: var(--sand-100);
+  color: var(--ink);
+  padding: 0.875rem 1.125rem;
+  border-radius: 1.75rem 1.75rem 1.75rem 0.5rem;
+  border: 1px solid var(--sand-300);
+  box-shadow: var(--shadow-organic-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.chat-bubble-assistant:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-organic-md);
+}
+
+.dark .chat-bubble-user {
+  background: var(--terracotta-800);
+  color: var(--sand-100);
+}
+.dark .chat-bubble-assistant {
+  background: var(--sand-900);
+  color: var(--sand-100);
+  border-color: #3a352d;
+}
+
+/* Ada's answer chips — pill, sand-100 fill, 46-48px tall. */
+.suggestion-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 46px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--terracotta-700);
+  background: var(--sand-100);
+  border: 1px solid var(--sand-300);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: var(--shadow-organic-sm);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.suggestion-bubble:hover {
+  background: var(--terracotta-100);
+  border-color: var(--terracotta-500);
+}
+.suggestion-bubble:active {
+  background: var(--terracotta-200);
+  transform: scale(0.98);
+}
+
+.dark .suggestion-bubble {
+  color: var(--terracotta-300);
+  background: var(--sand-800);
+  border-color: #3a352d;
+}
+.dark .suggestion-bubble:hover {
+  background: var(--sand-900);
+  border-color: var(--terracotta-400);
+}
+
+.chat-input-box {
+  background: var(--sand-100);
+  border-radius: 999px;
+}
+.dark .chat-input-box {
+  background: var(--sand-900);
+}
